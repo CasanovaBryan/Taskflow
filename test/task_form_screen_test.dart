@@ -38,7 +38,7 @@ void main() {
     await tester.enterText(find.byType(TextFormField).at(0), 'Nueva tarea');
     await tester.tap(find.text('Guardar'));
     await tester.pumpAndSettle();
-    expect(find.text('Formulario válido: Nueva tarea'), findsOneWidget);
+    expect(find.text('Tarea creada'), findsOneWidget);
   });
 
   testWidgets('cancelling the form returns without a message', (
@@ -53,6 +53,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Mis tareas'), findsOneWidget);
-    expect(find.textContaining('Formulario válido:'), findsNothing);
+    expect(find.text('Tarea creada'), findsNothing);
   });
 }

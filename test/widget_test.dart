@@ -35,9 +35,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Detalle de tarea'), findsOneWidget);
     expect(find.text('Revisar y evidenciar el avance'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Prioridad: Media'),
+      200,
+      scrollable: find.byType(Scrollable),
+    );
+    await tester.pumpAndSettle();
     expect(find.text('Prioridad: Media'), findsOneWidget);
     expect(find.text('Estado: pendiente'), findsOneWidget);
 
+    await tester.scrollUntilVisible(
+      find.text('Volver al listado'),
+      -200,
+      scrollable: find.byType(Scrollable),
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Volver al listado'));
     await tester.pumpAndSettle();
     expect(find.text('Mis tareas'), findsOneWidget);
@@ -46,12 +58,24 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Configurar el proyecto Flutter'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Preparar la estructura inicial de TaskFlow'),
+      200,
+      scrollable: find.byType(Scrollable),
+    );
+    await tester.pumpAndSettle();
     expect(
       find.text('Preparar la estructura inicial de TaskFlow'),
       findsOneWidget,
     );
     expect(find.text('Estado: completada'), findsOneWidget);
 
+    await tester.scrollUntilVisible(
+      find.text('Volver al listado'),
+      -200,
+      scrollable: find.byType(Scrollable),
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Volver al listado'));
     await tester.pumpAndSettle();
     appRouter.go('/task/invalid');

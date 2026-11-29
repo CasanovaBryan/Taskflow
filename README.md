@@ -93,3 +93,12 @@ de un servidor ya conectado.
 3. Para provocar el vacío, cambiar temporalmente `TaskApiService.userId` a
    `9999`, reiniciar la aplicación y comprobar el mensaje de respuesta vacía.
    Restaurar `userId` a `1` al finalizar.
+
+## CRUD y persistencia simulada
+
+TaskFlow crea, actualiza y elimina tareas mediante `POST /todos`, `PATCH /todos/:id`
+y `DELETE /todos/:id` en JSONPlaceholder. Los cambios se reflejan en la lista
+después de recibir una respuesta correcta.
+
+JSONPlaceholder simula estas escrituras y no conserva los cambios: al reiniciar la
+aplicación o volver a consultar `/todos`, reaparecen los datos originales remotos.
