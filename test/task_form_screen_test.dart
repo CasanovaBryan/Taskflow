@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/main.dart';
 
 void main() {
-  testWidgets('validates task fields and returns a draft', (
+  testWidgets('validates task fields and creates a task', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const TaskFlowApp());
