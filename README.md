@@ -102,3 +102,10 @@ después de recibir una respuesta correcta.
 
 JSONPlaceholder simula estas escrituras y no conserva los cambios: al reiniciar la
 aplicación o volver a consultar `/todos`, reaparecen los datos originales remotos.
+
+## Preferencia local
+
+El nombre mostrado se guarda localmente con `shared_preferences` usando la clave
+`user_name` y se recupera al abrir Configuración. Es una preferencia pequeña del
+dispositivo, no una sesión autenticada ni una credencial; no se deben guardar
+contraseñas ni tokens aquí.
