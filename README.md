@@ -1,10 +1,82 @@
-# taskflow
+# TaskFlow
 
-A new Flutter project.
+TaskFlow ayuda a estudiantes a organizar entregas académicas: permite consultar
+tareas, abrir su detalle, crear tareas, editar su título, cambiar su estado y
+eliminarlas. También incluye búsqueda, filtro de pendientes y una preferencia
+local para el nombre.
 
-## Getting Started
+## Requisitos
 
-This project is a starting point for a Flutter application.
+- Flutter SDK con Dart `3.13.7` o posterior, según `pubspec.yaml`.
+- Android SDK para ejecutar en Android.
+- Un emulador o teléfono; se necesita conexión a internet para consultar la API.
+
+## Instalación y ejecución
+
+Desde la raíz del repositorio:
+
+```sh
+flutter pub get
+flutter run
+```
+
+Para comprobar formato, análisis estático y pruebas:
+
+```sh
+dart format lib test
+flutter analyze
+flutter test
+```
+
+## Arquitectura
+
+La app separa presentación y acceso a datos:
+
+`View → TasksViewModel → TaskRepository → TaskApiService → JSONPlaceholder`
+
+- `lib/main.dart`: crea el repositorio remoto y carga las tareas al iniciar.
+- `lib/app/taskflow_app.dart`: configura tema y rutas (`/`, `/task/:id`,
+  `/new` y `/settings`).
+- `lib/features/tasks/presentation/`: lista, detalle, formulario, búsqueda y
+  estado de presentación.
+- `lib/features/tasks/domain/task.dart`: modelo y conversión JSON de `Task`.
+- `lib/features/tasks/data/`: contrato del repositorio, implementación remota,
+  servicio HTTP y repositorio local usado por pruebas y previsualizaciones.
+- `lib/core/`: errores de dominio, tema, configuración y preferencias locales.
+- `test/`: pruebas del modelo, pantallas, ViewModel, preferencias y errores.
+
+## API y limitaciones
+
+La API base es `https://jsonplaceholder.typicode.com`; la app consulta
+`GET /todos?userId=1`. El JSON remoto aporta `id`, `title`, `completed` y
+`userId`; `completed` se mapea a `isCompleted`. La app asigna valores
+predeterminados a `description` y `priority`, campos que la API no proporciona.
+
+Crear, editar y eliminar usan `POST /todos`, `PATCH /todos/:id` y
+`DELETE /todos/:id`. JSONPlaceholder simula las escrituras y no conserva los
+cambios: al reiniciar o volver a consultar la lista, se reciben los datos
+originales. La edición disponible actualmente cambia el título; la fecha límite
+opcional del formulario no se guarda en el modelo ni en la API.
+
+## Pruebas
+
+Ejecuta `flutter analyze` y `flutter test` desde la raíz. Las pruebas actuales
+cubren el modelo, la lógica del ViewModel, widgets, formulario, preferencias y
+errores. La guía para revisar los estados de carga y reintento está en
+[Evidencia manual](#evidencia-manual).
+
+## Capturas
+
+No hay capturas de las pantallas de la app en el repositorio todavía. Al
+añadirlas, guárdalas en `screenshots/` y enlaza aquí la lista, el detalle, el
+formulario y el estado de error/reintento. Los iconos de plataforma no son
+capturas de la interfaz.
+
+## Recursos oficiales de Flutter
+
+### Guías y documentación
+
+Para seguir aprendiendo sobre Flutter, consulta estos recursos oficiales:
 
 A few resources to get you started if this is your first Flutter project:
 
@@ -40,27 +112,25 @@ Task: id (entero único), title (texto), description (texto),
 priority (Alta, Media o Baja), isCompleted (verdadero/falso),
 userId (entero que identifica al usuario de prueba).
 
-### Pantallas previstas
+### Pantallas implementadas
 
-- Lista: tarjetas de tareas y acción para crear.
-- Detalle: información completa y futuras acciones de editar o eliminar.
-- Formulario: campos de título, descripción y prioridad.
+- Lista: tarjetas de tareas, búsqueda, filtro y acción para crear.
+- Detalle: información completa, estado, edición de título y eliminación.
+- Formulario: título, descripción, prioridad y fecha límite opcional.
+- Configuración: guarda localmente el nombre mostrado.
 
 ### Requisitos no funcionales
 
 - La navegación debe tener textos comprensibles.
 - Un id inexistente debe mostrar un mensaje en lugar de cerrar la app.
 
-### Contrato de API que necesitaremos
+### Operaciones de API
 
-- `GET /tasks`: listar tareas.
-- `GET /tasks/:id`: consultar detalle.
-- `POST /tasks`: crear tarea.
-- `PATCH /tasks/:id`: actualizar tarea.
-- `DELETE /tasks/:id`: eliminar tarea.
-
-La API concreta se elegirá después. Estas rutas son requisitos, no direcciones
-de un servidor ya conectado.
+- La lista y el detalle se basan en `GET /todos?userId=1`; el detalle se busca
+  en las tareas cargadas en memoria.
+- `POST /todos`: crear tarea.
+- `PATCH /todos/:id`: actualizar tarea.
+- `DELETE /todos/:id`: eliminar tarea.
 
 ## API de tareas
 
