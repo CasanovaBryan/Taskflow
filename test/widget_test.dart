@@ -23,7 +23,10 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Revisar y evidenciar el avance'),
       200,
-      scrollable: find.byType(Scrollable),
+      scrollable: find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(Scrollable),
+      ),
     );
     await tester.pumpAndSettle();
 
@@ -38,7 +41,10 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Prioridad: Media'),
       200,
-      scrollable: find.byType(Scrollable),
+      scrollable: find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(Scrollable),
+      ),
     );
     await tester.pumpAndSettle();
     expect(find.text('Prioridad: Media'), findsOneWidget);
@@ -47,7 +53,10 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Volver al listado'),
       -200,
-      scrollable: find.byType(Scrollable),
+      scrollable: find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(Scrollable),
+      ),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Volver al listado'));
@@ -61,7 +70,10 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Preparar la estructura inicial de TaskFlow'),
       200,
-      scrollable: find.byType(Scrollable),
+      scrollable: find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(Scrollable),
+      ),
     );
     await tester.pumpAndSettle();
     expect(
@@ -73,7 +85,10 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Volver al listado'),
       -200,
-      scrollable: find.byType(Scrollable),
+      scrollable: find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(Scrollable),
+      ),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Volver al listado'));

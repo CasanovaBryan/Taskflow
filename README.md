@@ -109,3 +109,11 @@ El nombre mostrado se guarda localmente con `shared_preferences` usando la clave
 `user_name` y se recupera al abrir Configuración. Es una preferencia pequeña del
 dispositivo, no una sesión autenticada ni una credencial; no se deben guardar
 contraseñas ni tokens aquí.
+
+## Búsqueda y filtros
+
+La lista permite buscar tareas por título sin distinguir mayúsculas y filtrar
+para mostrar solo las pendientes. Los resultados se calculan desde las tareas
+cargadas, sin modificar los datos del repositorio; **Limpiar filtros** recupera
+la lista completa. Si una búsqueda o filtro no coincide con ninguna tarea, se
+muestra un mensaje distinto del estado vacío de la API.
