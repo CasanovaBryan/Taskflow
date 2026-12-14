@@ -67,10 +67,9 @@ errores. La guía para revisar los estados de carga y reintento está en
 
 ## Capturas
 
-No hay capturas de las pantallas de la app en el repositorio todavía. Al
-añadirlas, guárdalas en `screenshots/` y enlaza aquí la lista, el detalle, el
-formulario y el estado de error/reintento. Los iconos de plataforma no son
-capturas de la interfaz.
+La [presentación escrita de entrega](docs/entrega-final.md) reúne cuatro
+capturas de la lista, el detalle, el formulario y el estado de error/reintento.
+Los archivos están en `docs/capturas/`.
 
 ## Recursos oficiales de Flutter
 
